@@ -191,11 +191,11 @@ BART = dict(
 )
 
 FEE = dict(
-    slug="fee-fi-fo-fund", name="Fee Fi Fo Fund", when="Oct 2026 · SVSD design challenge",
+    slug="fee-fi-fo-fund", name="Fee Fi Fo Fund", when="Oct 2026 · SVSD design challenge · Honorable mention",
     desc="a storytelling site that shows teens and young adults where their tax dollars go, by zip code.",
     sub="A teen who feels confused about where their paycheck goes needs to see how their taxes are spent, but government budgets are bland and hard to navigate.",
     meta=[("Role", "Design and development"), ("Team", '<a href="https://www.linkedin.com/in/chrstnlai/" target="_blank" rel="noopener">Christine Lai</a> and me')],
-    links=[("Try it", "https://feefifo.fund"), ("Watch the video", "https://youtu.be/RaYq0kSAdkA"), ("The challenge", "https://svsdschool.github.io/competition/"), ("Code", "https://github.com/taliyahhh/tax-site")],
+    links=[("Try it", "https://feefifo.fund"), ("Watch the video", "https://youtu.be/RaYq0kSAdkA"), ("Honorable mention", "https://svsdschool.github.io/competition/gallery/"), ("The challenge", "https://svsdschool.github.io/competition/"), ("Code", "https://github.com/taliyahhh/tax-site")],
     video=("RaYq0kSAdkA", "Our SVSD submission video, made by Christine Lai."),
     log=[
         dict(when="Oct 17", tag="Research", title="Why Do We Pay the Toll?",
@@ -226,6 +226,8 @@ FEE = dict(
         dict(when="Oct 22", tag="Design", title="Video Direction and Mood Board",
              text=["Christine made the video and the mood board. The video is real places taxes pay for: parks, libraries, beaches, courts. The mood board is loud collage with cut-out photos everywhere."],
              pair=[("img/fee-video-direction.jpg", "Collage of parks, libraries, beaches and courts", "Video direction"), ("img/fee-moodboard.jpg", "Collage-style poster references", "Mood board")]),
+        dict(when="Dec 3", title="Honorable Mention",
+             text=['Christine and I got an honorable mention from SVSD for showing strong signals. Basically, they see us as prospects. <a href="https://svsdschool.github.io/competition/gallery/" target="_blank" rel="noopener">See the gallery &nearr;</a>']),
     ],
     evo=[("img/fee-v1-res.jpg", "Boxes", "Accurate, but it read like a spreadsheet."),
          ("img/fee-v2-res.jpg", "Floating", "Sized by spending, and way too busy."),
@@ -233,7 +235,7 @@ FEE = dict(
          ("img/fee-v4-res.jpg", "Out of $100", "Numbers you can actually picture.")],
     reflect=[("What worked", "Out of $100. That's when the numbers started making sense."),
              ("What I'd do differently", "The mood board called for real photo cutouts. We shipped with emoji stand-ins, and that's the first thing I'd fix."),
-             ("What's next", "Waiting on feedback from the SVSD organizer.")],
+             ("What's next", 'We got an honorable mention for showing strong signals. <a href="https://svsdschool.github.io/competition/gallery/" target="_blank" rel="noopener">See the gallery</a>.')],
     next=("branch-out.html", "Branch Out"),
     foot="Data: U.S. Treasury, U.S. Census Bureau and state budget reports",
 )
