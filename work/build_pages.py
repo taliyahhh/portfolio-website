@@ -546,7 +546,7 @@ UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of the Updo C
 UPDO = dict(
     slug="updo-clip", name="Updo Clip", when="Fall 2026 · TAC-348, Making Smart Devices",
     desc="a hair clip with a screen that plays Heads Up, run by a Photon 2 bag charm, Blynk and Losant.",
-    sub="A person into fashion and tech who feels bored about wearing the same accessories needs to express themselves in a new way, but hair clips just sit there.",
+    sub="A girl into fashion and tech who feels limited about what her accessories can do needs to wear something cute that's also interactive, but most smart wearables are built to look like gadgets.",
     meta=[("Role", "Solo project"), ("Class", "TAC-348, Making Smart Devices"), ("Built With", "ESP32-S3 display, Particle Photon 2, Blynk, Losant")],
     links=[],
     hero=UPDO_HERO,
