@@ -531,7 +531,8 @@ UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of the Updo C
         .updo-hero .uh-res{position:absolute;right:16px;bottom:14px;font:800 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;
           padding:9px 14px;border-radius:999px;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
         .updo-hero .uh-res.on{opacity:1;transform:none}.updo-hero .uh-res.c{background:#00c85a}.updo-hero .uh-res.p{background:#ff3b3b}
-        @media(max-width:520px){.updo-hero{padding:20px 14px 60px;gap:12px}.updo-hero .uh-screen{border-radius:18px;padding:8px}.updo-hero canvas.uh-big{border-radius:10px}
+        .evo-row{grid-template-columns:repeat(3,minmax(0,1fr))}.evo-row img{aspect-ratio:3/4;object-fit:contain;object-position:center;background:#fff}
+        @media(max-width:520px){.evo-row{grid-template-columns:minmax(0,1fr)}.updo-hero{padding:20px 14px 60px;gap:12px}.updo-hero .uh-screen{border-radius:18px;padding:8px}.updo-hero canvas.uh-big{border-radius:10px}
           .updo-hero .uh-chip{font-size:12px;left:10px;bottom:10px}.updo-hero .uh-res{right:10px;bottom:10px}}
       </style>
       <div class="uh-stage"><div class="uh-bow"><img src="img/updo/bow-cut.webp" alt="The Updo Clip, a pink and green fabric bow with a screen in the middle"><canvas class="uh-mini" width="240" height="280" aria-hidden="true"></canvas></div></div>
@@ -559,7 +560,7 @@ UPDO = dict(
              text=["After my TA design review, I narrowed it down to one thing: Heads Up. The clip shows a word, your friends act it out, and you tilt your head to answer. Tilt one way for correct, the other way to pass. Idle mode and fashion add-ons would come later if I had time."]),
         dict(when="Breadboard", tag="Tech", title="The Bag Charm",
              text=["A Particle Photon 2 runs the game. It has a start button, an RGB LED that flashes green for correct and red for pass, and a buzzer for the 3-beep countdown, the beeps and the end tune. It picks the words and keeps the 60 second timer and the score."],
-             pair=[("img/updo/breadboard.jpg", "Photon 2 on a breadboard with a button, LED and buzzer", "Bag charm on the breadboard"), ("img/updo/wiring.jpg", "Fritzing wiring diagram", "Wiring")]),
+             img=("img/updo/wiring.jpg", "Fritzing wiring diagram of the bag charm and clip", "Wiring")),
         dict(when="The Clip", tag="Tech", title="Tilt to Answer",
              text=["The clip is an ESP32-S3 board with a 1.69\" screen and a built-in IMU, on a 3.7V 400mAh LiPo. It shows the word and reads the tilt. A tilt threshold of 0.25 was too sensitive, so I landed on 0.4, with 2 seconds between answers."],
              pair=[("img/updo/clip-test.jpg", "Holding the clip board next to the breadboard", "First words on the screen"), ("img/updo/battery.jpg", "Back of the clip board with the battery", "Running on battery")]),
@@ -571,7 +572,7 @@ UPDO = dict(
              pair=[("img/updo/blynk.jpg", "Blynk app with a Start Round button and deck menu", "Blynk"), ("img/updo/dashboard.jpg", "Losant dashboard with a score graph and current score", "Losant dashboard")]),
         dict(when="Making It Wearable", tag="Design", title="The Bow",
              text=["I wrapped the clip in a pink and green fabric bow and put the bag charm in a pink pouch with beads and keycaps on the chain."],
-             pair=[("img/updo/first-bow.jpg", "The bow in progress around the clip", "In progress"), ("img/updo/fabric.jpg", "Cutting pink and green fabric", "Cutting fabric")]),
+             pair=[("img/updo/fabric.jpg", "Cutting pink and green fabric", "Cutting fabric"), ("img/updo/supplies.jpg", "Pink and green fabric with scissors and tape", "Fabric and tape")]),
         dict(when="Final", tag="Product", title="Updo Clip",
              text=["One clip, one bag charm, and a full round of Heads Up on your head."],
              pair=[("img/updo/wearing.jpg", "Wearing the clip and holding the bag charm", "Wearing it"), ("img/updo/playing.jpg", "Playing Heads Up with the clip", "Playing")]),
