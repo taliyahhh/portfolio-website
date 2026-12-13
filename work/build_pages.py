@@ -609,8 +609,10 @@ UPDO_HERO = """    <figure class="updo-hero" aria-label="Playable demo of the Up
       </div>
     </figure>
     <p class="video-cap">Play a round. Everything works like my code: the app and the charm's button both start and stop it, the deck and flash color sync to the clip and charm, and every guess leans the clip, flashes the LED and updates the score.</p>
-    <script src="updo-hero.js" defer></script>
+    <script src="updo-hero.js?v=__UPDOV__" defer></script>
 """
+import hashlib as _h
+UPDO_HERO = UPDO_HERO.replace("__UPDOV__", _h.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "updo-hero.js"), "rb").read()).hexdigest()[:8])
 
 UPDO = dict(
     slug="updo-clip", name="Updo Clip", when="Fall 2026 · TAC-348, Making Smart Devices",
