@@ -512,38 +512,80 @@ TABLE = dict(
     foot="ACAD-445 · Designing Products for Licensing",
 )
 
-UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of the Updo Clip playing a round of Heads Up">
+UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of one Updo Clip round across the Blynk app, the bag charm and the clip">
       <style>
-        .updo-hero{position:relative;margin:32px 0 0;border-radius:20px;overflow:hidden;padding:28px 22px 64px;
-          background:radial-gradient(120% 90% at 35% 40%,#fff 0%,#fde3ee 48%,#dcefe2 100%);
-          display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:center}
+        .updo-hero{position:relative;margin:32px 0 0;border-radius:20px;overflow:hidden;padding:22px 20px 18px;
+          background:radial-gradient(120% 90% at 35% 30%,#fff 0%,#fde3ee 48%,#dcefe2 100%);font-family:Inter,system-ui,sans-serif}
+        .updo-hero .uh-row{display:grid;gap:16px;align-items:center}
+        .updo-hero .uh-r1{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+        .updo-hero .uh-r2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);margin-top:14px;align-items:end}
         .updo-hero .uh-stage{perspective:900px}
         .updo-hero .uh-bow{position:relative;transform-origin:50% 70%;will-change:transform}
         .updo-hero .uh-bow img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 24px rgba(90,40,60,.22))}
         .updo-hero canvas.uh-mini{position:absolute;left:39.62%;top:21.75%;width:19.85%;height:34.95%;image-rendering:pixelated}
-        .updo-hero .uh-screen{background:#111;border-radius:26px;padding:12px;box-shadow:0 18px 30px rgba(0,0,0,.18),inset 0 0 0 2px #2a2a2a}
-        .updo-hero canvas.uh-big{display:block;width:100%;height:auto;aspect-ratio:240/280;border-radius:16px;image-rendering:pixelated;background:#000}
-        .updo-hero .uh-lab{display:block;margin:10px 0 0;text-align:center;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a6a70}
-        .updo-hero .uh-chip{position:absolute;left:16px;bottom:14px;display:flex;align-items:center;gap:10px;
-          background:rgba(255,255,255,.88);border-radius:999px;padding:8px 14px 8px 10px;
-          font:600 13px/1.2 Inter,system-ui,sans-serif;color:#222;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-        .updo-hero .uh-dot{width:12px;height:12px;border-radius:50%;background:#ddd;box-shadow:0 0 0 3px #f2f2f2;transition:background .15s,box-shadow .15s}
-        .updo-hero .uh-dot.c{background:#00c85a;box-shadow:0 0 0 3px #c8f2da,0 0 14px #00c85a}
-        .updo-hero .uh-dot.p{background:#ff3b3b;box-shadow:0 0 0 3px #ffd2d2,0 0 14px #ff3b3b}
-        .updo-hero .uh-score{color:#666;font-weight:500}
-        .updo-hero .uh-res{position:absolute;right:16px;bottom:14px;font:800 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;
-          padding:9px 14px;border-radius:999px;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+        .updo-hero .uh-screen{background:#111;border-radius:24px;padding:11px;box-shadow:0 18px 30px rgba(0,0,0,.18),inset 0 0 0 2px #2a2a2a}
+        .updo-hero canvas.uh-big{display:block;width:100%;height:auto;aspect-ratio:240/280;border-radius:14px;image-rendering:pixelated;background:#000}
+        .updo-hero .uh-lab{display:block;margin:9px 0 0;text-align:center;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a6a70}
+        .updo-hero .uh-res{position:absolute;left:20px;top:18px;font:800 13px/1 Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;color:#fff;opacity:0;transform:translateY(-6px);transition:opacity .15s,transform .15s}
         .updo-hero .uh-res.on{opacity:1;transform:none}.updo-hero .uh-res.c{background:#00c85a}.updo-hero .uh-res.p{background:#ff3b3b}
+        .updo-hero .uh-log{display:block;margin:16px 0 0;text-align:center;font-size:13px;font-weight:600;color:#5a4a50;min-height:1.3em}
+        /* Blynk mockup */
+        .updo-hero .bl{position:relative;background:#fff;border-radius:22px;padding:12px 12px 14px;box-shadow:0 14px 28px rgba(60,30,40,.14),inset 0 0 0 1px #eee;font-size:11px;color:#222}
+        .updo-hero .bl-top{display:flex;justify-content:space-between;align-items:center;color:#999;font-size:10px}
+        .updo-hero .bl-title{font-weight:700;font-size:14px;margin:6px 0 10px}
+        .updo-hero .bl-grid{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start}
+        .updo-hero .bl-k{font-size:9px;color:#888;margin-bottom:4px}
+        .updo-hero .bl-btn{width:52px;height:52px;border-radius:50%;border:1.5px solid #333;display:grid;place-items:center;font-weight:700;font-size:10px;transition:background .15s,color .15s,border-color .15s}
+        .updo-hero .bl-btn.on{background:#23c48e;border-color:#23c48e;color:#fff}
+        .updo-hero .bl-selw{position:relative}
+        .updo-hero .bl-sel{display:flex;justify-content:space-between;background:#f2f2f4;border-radius:6px;padding:6px 8px;font-size:11px}
+        .updo-hero .bl-sel i{font-style:normal;color:#6a3fd0}
+        .updo-hero .bl-menu{display:none;position:absolute;left:0;right:0;top:100%;margin-top:3px;background:#fff;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.18);padding:4px 0;z-index:3}
+        .updo-hero .bl-menu div{padding:3px 8px;font-size:10px}.updo-hero .bl-menu div.hi{background:#eef0ff;color:#3b2bd0;font-weight:700}
+        .updo-hero .bl-color{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+        .updo-hero .bl-wheel{position:relative;width:62px;height:62px;border-radius:50%;flex:none;
+          background:radial-gradient(circle,#fff 0,rgba(255,255,255,0) 68%),conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red)}
+        .updo-hero .bl-pick{position:absolute;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #333;transform:translate(-50%,-50%);transition:left .3s,top .3s}
+        .updo-hero .bl-swatch{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-right:6px}
+        .updo-hero .bl-rgb{font:600 10px ui-monospace,Menlo,monospace;color:#555;white-space:nowrap}
+        .updo-hero .bl-vals{grid-column:1/-1;display:flex;gap:10px}
+        .updo-hero .bl-vals div{flex:1;background:#f6f6f8;border-radius:8px;padding:6px 8px}
+        .updo-hero .bl-vals b{display:block;font-size:16px}
+        .updo-hero .bl-tap{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(106,63,208,.35);border:2px solid rgba(106,63,208,.9);opacity:0;pointer-events:none;z-index:4}
+        /* bag charm */
+        .updo-hero .ch{position:relative}
+        .updo-hero .ch img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 18px rgba(90,40,60,.2))}
+        .updo-hero .ch-led{position:absolute;left:17.5%;top:77.3%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;opacity:0;transition:opacity .06s}
+        .updo-hero .ch-btn{position:absolute;left:50%;top:57.9%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid rgba(80,60,200,.0);transition:border-color .1s,transform .1s}
+        .updo-hero .ch-btn.press{border-color:rgba(80,60,200,.75);transform:scale(.85)}
+        .updo-hero .ch-note{position:absolute;left:47%;top:38%;font-size:22px;color:#6a3fd0;opacity:0;transition:opacity .08s}
+        @media(max-width:520px){.updo-hero{padding:16px 12px 14px}.updo-hero .uh-r2{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}.updo-hero .bl{padding:10px}.updo-hero .bl-wheel{width:48px;height:48px}.updo-hero .bl-btn{width:42px;height:42px}}
         .evo-row{grid-template-columns:repeat(3,minmax(0,1fr))}.evo-row img{aspect-ratio:3/4;object-fit:contain;object-position:center;background:#fff}
-        @media(max-width:520px){.evo-row{grid-template-columns:minmax(0,1fr)}.updo-hero{padding:20px 14px 60px;gap:12px}.updo-hero .uh-screen{border-radius:18px;padding:8px}.updo-hero canvas.uh-big{border-radius:10px}
-          .updo-hero .uh-chip{font-size:12px;left:10px;bottom:10px}.updo-hero .uh-res{right:10px;bottom:10px}}
+        @media(max-width:520px){.evo-row{grid-template-columns:minmax(0,1fr)}}
       </style>
-      <div class="uh-stage"><div class="uh-bow"><img src="img/updo/bow-cut.webp" alt="The Updo Clip, a pink and green fabric bow with a screen in the middle"><canvas class="uh-mini" width="240" height="280" aria-hidden="true"></canvas></div></div>
-      <div><div class="uh-screen"><canvas class="uh-big" width="240" height="280" aria-hidden="true"></canvas></div><span class="uh-lab">On the Clip</span></div>
-      <div class="uh-chip"><span class="uh-dot"></span><span><b>Bag Charm</b> <span class="uh-score">0 correct · 0 passed</span></span></div>
+      <div class="uh-row uh-r1">
+        <div class="uh-stage"><div class="uh-bow"><img src="img/updo/bow-cut.webp" alt="The Updo Clip, a pink and green fabric bow with a screen in the middle"><canvas class="uh-mini" width="240" height="280" aria-hidden="true"></canvas></div></div>
+        <div><div class="uh-screen"><canvas class="uh-big" width="240" height="280" aria-hidden="true"></canvas></div><span class="uh-lab">On the Clip</span></div>
+      </div>
+      <div class="uh-row uh-r2">
+        <div><div class="bl" aria-hidden="true">
+          <div class="bl-top"><span>&lsaquo;</span><span>&#9679; &#9679; &#9679;</span></div>
+          <div class="bl-title">Updo Clips</div>
+          <div class="bl-grid">
+            <div><div class="bl-k">Start Round</div><div class="bl-btn">OFF</div></div>
+            <div class="bl-selw"><div class="bl-k">Game Deck</div><div class="bl-sel"><b>Food</b><i>&#9662;</i></div>
+              <div class="bl-menu"><div>Food</div><div>Slang</div><div>Brands</div><div>Memes</div><div>Emotions</div><div>Christmas</div><div>Celebrities</div></div></div>
+            <div class="bl-color"><div class="bl-wheel"><span class="bl-pick"></span></div><div><div class="bl-k">Set Flash Color</div><span class="bl-swatch"></span><span class="bl-rgb">255 0 255</span></div></div>
+            <div class="bl-vals"><div><span class="bl-k">Score</span><b class="bl-score">0</b></div><div><span class="bl-k">Passes</span><b class="bl-pass">0</b></div></div>
+          </div>
+          <span class="bl-tap"></span>
+        </div><span class="uh-lab">Blynk App</span></div>
+        <div><div class="ch"><img src="img/updo/charm-cut.webp" alt="The bag charm: a Photon 2 on a breadboard in a pink pouch"><span class="ch-led"></span><span class="ch-btn"></span><span class="ch-note">&#9834;</span></div><span class="uh-lab">Bag Charm</span></div>
+      </div>
       <span class="uh-res" aria-hidden="true"></span>
+      <span class="uh-log" aria-live="off"></span>
     </figure>
-    <p class="video-cap">One round, replayed. The screens are copied from the clip's code. Lean to one side for correct and the other side to pass, and the bag charm flashes green or red.</p>
+    <p class="video-cap">One round, replayed with the real screens and controls from my code. Pick a deck and flash color in Blynk, start from the app or the charm's button, and lean to answer.</p>
     <script src="updo-hero.js" defer></script>
 """
 
