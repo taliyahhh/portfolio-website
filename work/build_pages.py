@@ -578,7 +578,7 @@ UPDO = dict(
              pair=[("img/updo/fabric.jpg", "Cutting pink and green fabric", "Cutting fabric"), ("img/updo/supplies.jpg", "Pink and green fabric with scissors and tape", "Fabric and tape")]),
         dict(when="Final", tag="Product", title="Updo Clip",
              text=["One clip, one bag charm, and a full round of Heads Up on your head."],
-             pair=[("img/updo/playing.mp4", "Playing Heads Up with the clip, leaning to answer", "Playing a round"), ("img/updo/wearing.jpg", "Wearing the clip and holding the bag charm", "Wearing it")]),
+             pair=[("img/updo/wearing.jpg", "Wearing the clip and holding the bag charm", "Wearing it"), ("img/updo/playing.jpg", "Playing Heads Up with the clip", "Playing")]),
     ],
     evo=[("img/updo/evo-breadboard.jpg", "Breadboard", "Game logic on the Photon 2"),
          ("img/updo/evo-inprogress.jpg", "In Progress", "Clip running, bow still coming together"),
