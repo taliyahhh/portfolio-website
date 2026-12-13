@@ -512,7 +512,7 @@ TABLE = dict(
     foot="ACAD-445 · Designing Products for Licensing",
 )
 
-UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of one Updo Clip round across the Blynk app, the bag charm and the clip">
+UPDO_HERO = """    <figure class="updo-hero" aria-label="Playable demo of the Updo Clip: the Blynk app, the bag charm and the clip">
       <style>
         .updo-hero{position:relative;margin:32px 0 0;border-radius:20px;overflow:hidden;padding:22px 20px 18px;
           background:radial-gradient(120% 90% at 35% 30%,#fff 0%,#fde3ee 48%,#dcefe2 100%);font-family:Inter,system-ui,sans-serif}
@@ -528,9 +528,29 @@ UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of one Updo C
         .updo-hero .uh-lab{display:block;margin:9px 0 0;text-align:center;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a6a70}
         .updo-hero .uh-res{position:absolute;left:20px;top:18px;font:800 13px/1 Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;color:#fff;opacity:0;transform:translateY(-6px);transition:opacity .15s,transform .15s}
         .updo-hero .uh-res.on{opacity:1;transform:none}.updo-hero .uh-res.c{background:#00c85a}.updo-hero .uh-res.p{background:#ff3b3b}
-        .updo-hero .uh-log{display:block;margin:16px 0 0;text-align:center;font-size:13px;font-weight:600;color:#5a4a50;min-height:1.3em}
+        .updo-hero .uh-game{margin:16px 0 0;background:rgba(255,255,255,.8);border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(60,30,40,.08)}
+        .updo-hero .uh-clue{margin:0;font-size:15px;line-height:1.45;color:#2a2226}.updo-hero .uh-clue span{display:block;font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#a07a8a;margin-bottom:6px}
+        .updo-hero .uh-form{display:flex;gap:8px;margin:12px 0 0}.updo-hero .uh-form[hidden]{display:none}
+        .updo-hero .uh-form input{flex:1;min-width:0;font:500 16px Inter,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid #e6d2da;background:#fff;outline:none}
+        .updo-hero .uh-form input:focus{border-color:#ff69b4}
+        .updo-hero .uh-form button{font:700 14px Inter,system-ui,sans-serif;border:0;border-radius:10px;padding:0 14px;cursor:pointer}
+        .updo-hero .uh-go{background:#00c85a;color:#fff}.updo-hero .uh-pass{background:#ff3b3b;color:#fff}
+        .updo-hero .uh-msg{display:block;min-height:1.2em;margin-top:6px;font-size:13px;color:#b0405e}
+        .updo-hero .uh-form.shake{animation:uhshake .3s}@keyframes uhshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+        .updo-hero .uh-cover{position:absolute;inset:11px;border-radius:14px;display:grid;place-items:center;text-align:center;background:#000;color:#ff69b4;
+          font:600 12px/1.4 ui-monospace,Menlo,monospace;opacity:0;transition:opacity .15s;pointer-events:none;padding:10px;overflow:hidden}
+        .updo-hero .uh-cover b{display:block;font-size:clamp(12px,3.2vw,16px)}.updo-hero .uh-cover small{display:block;margin-top:6px;font-size:10px;color:#c98aa8}
+        .updo-hero .uh-screen{position:relative}
+        .updo-hero .uh-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}.updo-hero .uh-foot .uh-msg{margin:0}
+        .updo-hero .uh-mute{flex:none;font:600 11px Inter,system-ui,sans-serif;border:1px solid #ecdbe2;border-radius:999px;padding:5px 10px;background:#fff;color:#7a6a70;cursor:pointer}
+        .updo-hero button.bl-btn,.updo-hero button.bl-sel,.updo-hero button.bl-wheel,.updo-hero button.ch-btn,.updo-hero .bl-menu button{font:inherit;color:inherit;cursor:pointer}
+        .updo-hero button.bl-sel{width:100%;border:0;text-align:left}.updo-hero button.bl-btn{background:#fff}.updo-hero button.bl-btn.on{background:#23c48e}
+        .updo-hero button.bl-wheel{border:0;padding:0}.updo-hero button.ch-btn{background:transparent;padding:0}
+        .updo-hero .bl-menu[hidden]{display:none}.updo-hero .bl-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:3px 8px;font-size:10px}
+        .updo-hero .bl-menu button.hi{background:#eef0ff;color:#3b2bd0;font-weight:700}.updo-hero .bl-menu button:hover{background:#f4f4f8}
+        .updo-hero .ch-btn{border-color:rgba(106,63,208,.5)!important;animation:uhpulse 2s infinite}@keyframes uhpulse{50%{box-shadow:0 0 0 6px rgba(106,63,208,.15)}}
         /* Blynk mockup */
-        .updo-hero .bl{position:relative;background:#fff;border-radius:22px;padding:12px 12px 14px;box-shadow:0 14px 28px rgba(60,30,40,.14),inset 0 0 0 1px #eee;font-size:11px;color:#222}
+        .updo-hero .bl{position:relative;z-index:2;background:#fff;border-radius:22px;padding:12px 12px 14px;box-shadow:0 14px 28px rgba(60,30,40,.14),inset 0 0 0 1px #eee;font-size:11px;color:#222}
         .updo-hero .bl-top{display:flex;justify-content:space-between;align-items:center;color:#999;font-size:10px}
         .updo-hero .bl-title{font-weight:700;font-size:14px;margin:6px 0 10px}
         .updo-hero .bl-grid{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start}
@@ -540,7 +560,7 @@ UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of one Updo C
         .updo-hero .bl-selw{position:relative}
         .updo-hero .bl-sel{display:flex;justify-content:space-between;background:#f2f2f4;border-radius:6px;padding:6px 8px;font-size:11px}
         .updo-hero .bl-sel i{font-style:normal;color:#6a3fd0}
-        .updo-hero .bl-menu{display:none;position:absolute;left:0;right:0;top:100%;margin-top:3px;background:#fff;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.18);padding:4px 0;z-index:3}
+        .updo-hero .bl-menu{position:absolute;left:0;right:0;top:100%;margin-top:3px;background:#fff;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.18);padding:4px 0;z-index:3}
         .updo-hero .bl-menu div{padding:3px 8px;font-size:10px}.updo-hero .bl-menu div.hi{background:#eef0ff;color:#3b2bd0;font-weight:700}
         .updo-hero .bl-color{grid-column:1/-1;display:flex;align-items:center;gap:12px}
         .updo-hero .bl-wheel{position:relative;width:62px;height:62px;border-radius:50%;flex:none;
@@ -555,37 +575,40 @@ UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of one Updo C
         /* bag charm */
         .updo-hero .ch{position:relative}
         .updo-hero .ch img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 18px rgba(90,40,60,.2))}
-        .updo-hero .ch-led{position:absolute;left:17.5%;top:77.3%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;opacity:0;transition:opacity .06s}
+        .updo-hero .ch-led{pointer-events:none;position:absolute;left:17.5%;top:77.3%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;opacity:0;transition:opacity .06s}
         .updo-hero .ch-btn{position:absolute;left:50%;top:57.9%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid rgba(80,60,200,.0);transition:border-color .1s,transform .1s}
         .updo-hero .ch-btn.press{border-color:rgba(80,60,200,.75);transform:scale(.85)}
-        .updo-hero .ch-note{position:absolute;left:47%;top:38%;font-size:22px;color:#6a3fd0;opacity:0;transition:opacity .08s}
+        .updo-hero .ch-note{pointer-events:none;position:absolute;left:47%;top:38%;font-size:22px;color:#6a3fd0;opacity:0;transition:opacity .08s}
         @media(max-width:520px){.updo-hero{padding:16px 12px 14px}.updo-hero .uh-r2{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}.updo-hero .bl{padding:10px}.updo-hero .bl-wheel{width:48px;height:48px}.updo-hero .bl-btn{width:42px;height:42px}}
         .evo-row{grid-template-columns:repeat(3,minmax(0,1fr))}.evo-row img{aspect-ratio:3/4;object-fit:contain;object-position:center;background:#fff}
         @media(max-width:520px){.evo-row{grid-template-columns:minmax(0,1fr)}}
       </style>
       <div class="uh-row uh-r1">
         <div class="uh-stage"><div class="uh-bow"><img src="img/updo/bow-cut.webp" alt="The Updo Clip, a pink and green fabric bow with a screen in the middle"><canvas class="uh-mini" width="240" height="280" aria-hidden="true"></canvas></div></div>
-        <div><div class="uh-screen"><canvas class="uh-big" width="240" height="280" aria-hidden="true"></canvas></div><span class="uh-lab">On the Clip</span></div>
+        <div><div class="uh-screen"><canvas class="uh-big" width="240" height="280" aria-hidden="true"></canvas><div class="uh-cover"><span><b>On your head</b><small>Only your friends can see it</small></span></div></div><span class="uh-lab">On the Clip</span></div>
       </div>
       <div class="uh-row uh-r2">
-        <div><div class="bl" aria-hidden="true">
+        <div><div class="bl">
           <div class="bl-top"><span>&lsaquo;</span><span>&#9679; &#9679; &#9679;</span></div>
           <div class="bl-title">Updo Clips</div>
           <div class="bl-grid">
-            <div><div class="bl-k">Start Round</div><div class="bl-btn">OFF</div></div>
-            <div class="bl-selw"><div class="bl-k">Game Deck</div><div class="bl-sel"><b>Food</b><i>&#9662;</i></div>
-              <div class="bl-menu"><div>Food</div><div>Slang</div><div>Brands</div><div>Memes</div><div>Emotions</div><div>Christmas</div><div>Celebrities</div></div></div>
-            <div class="bl-color"><div class="bl-wheel"><span class="bl-pick"></span></div><div><div class="bl-k">Set Flash Color</div><span class="bl-swatch"></span><span class="bl-rgb">255 0 255</span></div></div>
+            <div><div class="bl-k">Start Round</div><button type="button" class="bl-btn" aria-label="Start or stop a round">OFF</button></div>
+            <div class="bl-selw"><div class="bl-k">Game Deck</div><button type="button" class="bl-sel" aria-label="Choose a deck"><b>Food</b><i>&#9662;</i></button>
+              <div class="bl-menu" hidden><button type="button" class="hi">Food</button><button type="button">Slang</button><button type="button">Brands</button><button type="button">Memes</button><button type="button">Emotions</button><button type="button">Christmas</button><button type="button">Celebrities</button></div></div>
+            <div class="bl-color"><button type="button" class="bl-wheel" aria-label="Pick a flash color"><span class="bl-pick" style="left:88%;top:30%"></span></button><div><div class="bl-k">Set Flash Color</div><span class="bl-swatch"></span><span class="bl-rgb">255 0 255</span></div></div>
             <div class="bl-vals"><div><span class="bl-k">Score</span><b class="bl-score">0</b></div><div><span class="bl-k">Passes</span><b class="bl-pass">0</b></div></div>
           </div>
-          <span class="bl-tap"></span>
         </div><span class="uh-lab">Blynk App</span></div>
-        <div><div class="ch"><img src="img/updo/charm-cut.webp" alt="The bag charm: a Photon 2 on a breadboard in a pink pouch"><span class="ch-led"></span><span class="ch-btn"></span><span class="ch-note">&#9834;</span></div><span class="uh-lab">Bag Charm</span></div>
+        <div><div class="ch"><img src="img/updo/charm-cut.webp" alt="The bag charm: a Photon 2 on a breadboard in a pink pouch"><span class="ch-led"></span><button type="button" class="ch-btn" aria-label="Bag charm button: start or stop a round"></button><span class="ch-note" aria-hidden="true">&#9834;</span></div><span class="uh-lab">Bag Charm</span></div>
       </div>
       <span class="uh-res" aria-hidden="true"></span>
-      <span class="uh-log" aria-live="off"></span>
+      <div class="uh-game">
+        <p class="uh-clue" aria-live="polite">Try it: pick a deck and a flash color in the app, then press <b>Start Round</b> or the charm's button.</p>
+        <form class="uh-form" hidden><input type="text" placeholder="Type your guess" autocomplete="off" aria-label="Your guess"><button type="submit" class="uh-go">Guess</button><button type="button" class="uh-pass">Pass</button></form>
+        <div class="uh-foot"><span class="uh-msg" aria-live="polite"></span><button type="button" class="uh-mute" aria-pressed="true">Sound On</button></div>
+      </div>
     </figure>
-    <p class="video-cap">One round, replayed with the real screens and controls from my code. Pick a deck and flash color in Blynk, start from the app or the charm's button, and lean to answer.</p>
+    <p class="video-cap">Play a round. Everything works like my code: the app and the charm's button both start and stop it, the deck and flash color sync to the clip and charm, and every guess leans the clip, flashes the LED and updates the score.</p>
     <script src="updo-hero.js" defer></script>
 """
 
