@@ -13,6 +13,9 @@ TAG = {"Design": "d", "Tech": "t", "Business": "b", "Research": "r", "Product": 
 
 def shot(src, alt, cap=""):
     c = f"<figcaption>{cap}</figcaption>" if cap else ""
+    if src.endswith(".mp4"):
+        poster = src[:-4] + "-poster.jpg"
+        return f'<figure class="shot"><video src="{src}" poster="{poster}" autoplay loop muted playsinline preload="metadata" aria-label="{e(alt)}"></video>{c}</figure>'
     return f'<figure class="shot"><img src="{src}" alt="{e(alt)}" loading="lazy">{c}</figure>'
 
 
@@ -515,7 +518,7 @@ UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of the Updo C
           background:radial-gradient(120% 90% at 35% 40%,#fff 0%,#fde3ee 48%,#dcefe2 100%);
           display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:center}
         .updo-hero .uh-stage{perspective:900px}
-        .updo-hero .uh-bow{position:relative;transform-origin:50% 25%;will-change:transform}
+        .updo-hero .uh-bow{position:relative;transform-origin:50% 70%;will-change:transform}
         .updo-hero .uh-bow img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 24px rgba(90,40,60,.22))}
         .updo-hero canvas.uh-mini{position:absolute;left:39.62%;top:21.75%;width:19.85%;height:34.95%;image-rendering:pixelated}
         .updo-hero .uh-screen{background:#111;border-radius:26px;padding:12px;box-shadow:0 18px 30px rgba(0,0,0,.18),inset 0 0 0 2px #2a2a2a}
@@ -540,7 +543,7 @@ UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of the Updo C
       <div class="uh-chip"><span class="uh-dot"></span><span><b>Bag Charm</b> <span class="uh-score">0 correct · 0 passed</span></span></div>
       <span class="uh-res" aria-hidden="true"></span>
     </figure>
-    <p class="video-cap">One round, replayed. The screens are copied from the clip's code. Tilt one way for correct, the other to pass, and the bag charm flashes green or red.</p>
+    <p class="video-cap">One round, replayed. The screens are copied from the clip's code. Lean to one side for correct and the other side to pass, and the bag charm flashes green or red.</p>
     <script src="updo-hero.js" defer></script>
 """
 
@@ -557,7 +560,7 @@ UPDO = dict(
         dict(when="Nov 2026", tag="Design", title="Hair Clips With Screens",
              text=["My first idea was headphones that show the album cover of whatever's playing. I switched to a set of 2 hair clips with decently large screens, for people into fashion and tech who want a new way to express themselves."]),
         dict(when="Design Review", tag="Design", title="Make It a Game",
-             text=["After my TA design review, I narrowed it down to one thing: Heads Up. The clip shows a word, your friends act it out, and you tilt your head to answer. Tilt one way for correct, the other way to pass. Idle mode and fashion add-ons would come later if I had time."]),
+             text=["After my TA design review, I narrowed it down to one thing: Heads Up. The clip shows a word, your friends act it out, and you lean your head to the side to answer. One side is correct, the other is pass. Idle mode and fashion add-ons would come later if I had time."]),
         dict(when="Breadboard", tag="Tech", title="The Bag Charm",
              text=["A Particle Photon 2 runs the game. It has a start button, an RGB LED that flashes green for correct and red for pass, and a buzzer for the 3-beep countdown, the beeps and the end tune. It picks the words and keeps the 60 second timer and the score."],
              img=("img/updo/wiring.jpg", "Fritzing wiring diagram of the bag charm and clip", "Wiring")),
@@ -575,7 +578,7 @@ UPDO = dict(
              pair=[("img/updo/fabric.jpg", "Cutting pink and green fabric", "Cutting fabric"), ("img/updo/supplies.jpg", "Pink and green fabric with scissors and tape", "Fabric and tape")]),
         dict(when="Final", tag="Product", title="Updo Clip",
              text=["One clip, one bag charm, and a full round of Heads Up on your head."],
-             pair=[("img/updo/wearing.jpg", "Wearing the clip and holding the bag charm", "Wearing it"), ("img/updo/playing.jpg", "Playing Heads Up with the clip", "Playing")]),
+             pair=[("img/updo/playing.mp4", "Playing Heads Up with the clip, leaning to answer", "Playing a round"), ("img/updo/wearing.jpg", "Wearing the clip and holding the bag charm", "Wearing it")]),
     ],
     evo=[("img/updo/evo-breadboard.jpg", "Breadboard", "Game logic on the Photon 2"),
          ("img/updo/evo-inprogress.jpg", "In Progress", "Clip running, bow still coming together"),

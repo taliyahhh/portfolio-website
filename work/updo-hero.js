@@ -34,7 +34,7 @@
       clear(); txt(String(60-Math.floor(p/1000)),20,20,3,PINK);
       txt(w[0],0,100,w[0].length>12?2:3,WHITE);
       if(q>1200){var a=(q-1200)/800, s=Math.sin(Math.PI*Math.min(1,a*1.25));
-        tilt=(w[1]?1:-1)*24*ease(Math.max(0,s)); lit=w[1]?"c":"p";
+        tilt=(w[1]?1:-1)*16*ease(Math.max(0,s)); lit=w[1]?"c":"p";
         if(a>.15){w[1]?score++:passes++;}}
     } else {
       WORDS.forEach(function(w){w[1]?score++:passes++;});
@@ -42,7 +42,7 @@
     }
     mini.drawImage(cv,0,0);
     var idle=Math.sin(t/900)*1.6;
-    bow.style.transform="translateY("+(Math.abs(tilt)*0.25).toFixed(1)+"%) rotateX("+(tilt*1.4).toFixed(2)+"deg) rotateZ("+idle.toFixed(2)+"deg)";
+    bow.style.transform="rotateZ("+(tilt+idle).toFixed(2)+"deg)";
     dot.className="uh-dot"+(lit?" "+lit:"");
     res.textContent=lit=="c"?"Correct":lit=="p"?"Pass":"";
     res.className="uh-res"+(lit?" on "+lit:"");
