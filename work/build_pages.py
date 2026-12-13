@@ -517,7 +517,7 @@ UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of the Updo C
         .updo-hero .uh-stage{perspective:900px}
         .updo-hero .uh-bow{position:relative;transform-origin:50% 25%;will-change:transform}
         .updo-hero .uh-bow img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 24px rgba(90,40,60,.22))}
-        .updo-hero canvas.uh-mini{position:absolute;left:36.69%;top:16.11%;width:18%;height:25.41%;image-rendering:pixelated}
+        .updo-hero canvas.uh-mini{position:absolute;left:39.62%;top:21.75%;width:19.85%;height:34.95%;image-rendering:pixelated}
         .updo-hero .uh-screen{background:#111;border-radius:26px;padding:12px;box-shadow:0 18px 30px rgba(0,0,0,.18),inset 0 0 0 2px #2a2a2a}
         .updo-hero canvas.uh-big{display:block;width:100%;height:auto;aspect-ratio:240/280;border-radius:16px;image-rendering:pixelated;background:#000}
         .updo-hero .uh-lab{display:block;margin:10px 0 0;text-align:center;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a6a70}
