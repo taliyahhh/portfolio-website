@@ -75,7 +75,7 @@
     var tilt=0;if(S.tilt){var k=(t-S.tilt.t)/800;if(k<1)tilt=S.tilt.dir*16*Math.sin(Math.PI*k);else S.tilt=null;}
     bow.style.transform="rotateZ("+(tilt+Math.sin(t/900)*1.6).toFixed(2)+"deg)";
     var lit=null;S.leds=S.leds.filter(function(l){return t<l.b;});S.leds.forEach(function(l){if(t>=l.a)lit=l.c;});
-    led.style.opacity=lit?1:0;if(lit){led.style.background=rgbStr(lit);led.style.boxShadow="0 0 0 3px rgba(255,255,255,.7),0 0 22px 12px "+rgbStr(lit)+",0 0 50px 22px "+rgbStr(lit);}
+    led.style.opacity=lit?1:0;if(lit){led.style.background=rgbStr(lit);led.style.boxShadow="0 0 6px 2px "+rgbStr(lit)+",0 0 18px 8px "+rgbStr(lit)+",0 0 40px 16px "+rgbStr(lit).replace("rgb","rgba").replace(")",",.6)");}
     vs.textContent=S.score;vp.textContent=S.passes;
     requestAnimationFrame(frame);}
   swatch.style.background=rgbStr(S.color);
