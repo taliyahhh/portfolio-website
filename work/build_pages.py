@@ -509,5 +509,48 @@ TABLE = dict(
     foot="ACAD-445 · Designing Products for Licensing",
 )
 
-for p in (BART, FEE, BRANCH, HIND, BITE, HANG, ERUCA, TABLE):
+UPDO = dict(
+    slug="updo-clip", name="Updo Clip", when="Fall 2026 · TAC-348, Making Smart Devices",
+    desc="a hair clip with a screen that plays Heads Up, run by a Photon 2 bag charm, Blynk and Losant.",
+    sub="A person into fashion and tech who feels bored about wearing the same accessories needs to express themselves in a new way, but hair clips just sit there.",
+    meta=[("Role", "Solo project"), ("Class", "TAC-348, Making Smart Devices"), ("Built With", "ESP32-S3 display, Particle Photon 2, Blynk, Losant")],
+    links=[],
+    back="/#classwork", backlabel="All class projects", nextlabel="Next class project",
+    video=("aE44A0iOqL0", "Sizzle reel."),
+    nums=[("60 sec", "rounds, timed by the bag charm"), ("7", "word decks to pick from"), ("1", "clip built (the plan was 2)")],
+    log=[
+        dict(when="Nov 2026", tag="Design", title="Hair Clips With Screens",
+             text=["My first idea was headphones that show the album cover of whatever's playing. I switched to a set of 2 hair clips with decently large screens, for people into fashion and tech who want a new way to express themselves."]),
+        dict(when="Design Review", tag="Design", title="Make It a Game",
+             text=["After my TA design review, I narrowed it down to one thing: Heads Up. The clip shows a word, your friends act it out, and you tilt your head to answer. Tilt one way for correct, the other way to pass. Idle mode and fashion add-ons would come later if I had time."]),
+        dict(when="Breadboard", tag="Tech", title="The Bag Charm",
+             text=["A Particle Photon 2 runs the game. It has a start button, an RGB LED that flashes green for correct and red for pass, and a buzzer for the 3-beep countdown, the beeps and the end tune. It picks the words and keeps the 60 second timer and the score."],
+             pair=[("img/updo/breadboard.jpg", "Photon 2 on a breadboard with a button, LED and buzzer", "Bag charm on the breadboard"), ("img/updo/wiring.jpg", "Fritzing wiring diagram", "Wiring")]),
+        dict(when="The Clip", tag="Tech", title="Tilt to Answer",
+             text=["The clip is an ESP32-S3 board with a 1.69\" screen and a built-in IMU, on a 3.7V 400mAh LiPo. It shows the word and reads the tilt. A tilt threshold of 0.25 was too sensitive, so I landed on 0.4, with 2 seconds between answers."],
+             pair=[("img/updo/clip-test.jpg", "Holding the clip board next to the breadboard", "First words on the screen"), ("img/updo/battery.jpg", "Back of the clip board with the battery", "Running on battery")]),
+        dict(when="Cloud", tag="Tech", title="Getting Them Talking",
+             text=["The two boards don't talk directly. Losant sits in the middle: the Photon sends each word and the clip sends back correct or pass. Both run off my phone's hotspot. Most of my time went here. Fixes that finally worked: no apostrophe in the hotspot name, Maximize Compatibility on, and keeping the clip's WiFi awake so Losant stopped timing it out."],
+             img=("img/updo/workflow.jpg", "Losant workflow that sends clip answers back to the bag charm", "Losant workflow that sends the clip's answers to the bag charm")),
+        dict(when="Remote Control", tag="Tech", title="Blynk and the Dashboard",
+             text=["A Blynk app starts a round and picks the deck: food, slang, brands, memes, emotions, Christmas or celebrities. The Losant dashboard graphs score and passes and shows the current score."],
+             pair=[("img/updo/blynk.jpg", "Blynk app with a Start Round button and deck menu", "Blynk"), ("img/updo/dashboard.jpg", "Losant dashboard with a score graph and current score", "Losant dashboard")]),
+        dict(when="Making It Wearable", tag="Design", title="The Bow",
+             text=["I wrapped the clip in a pink and green fabric bow and put the bag charm in a pink pouch with beads and keycaps on the chain."],
+             pair=[("img/updo/first-bow.jpg", "First fabric bow around the clip", "First bow"), ("img/updo/fabric.jpg", "Cutting pink and green fabric", "Cutting fabric")]),
+        dict(when="Final", tag="Product", title="Updo Clip",
+             text=["One clip, one bag charm, and a full round of Heads Up on your head."],
+             pair=[("img/updo/wearing.jpg", "Wearing the clip and holding the bag charm", "Wearing it"), ("img/updo/playing.jpg", "Playing Heads Up with the clip", "Playing")]),
+    ],
+    evo=[("img/updo/breadboard.jpg", "Breadboard", "Game logic on the Photon 2"),
+         ("img/updo/first-bow.jpg", "First Bow", "Clip running, first fabric"),
+         ("img/updo/final-bow.jpg", "Final", "Ready to start a round")],
+    reflect=[("What worked", "Splitting the jobs. Once the Photon ran the whole game and the clip only showed words and read the tilt, everything got simpler to debug."),
+             ("What I'd do differently", "The goal was 2 clips, and I only got 1 done. I'd lock down the cloud connection earlier, since that's where most of my time went."),
+             ("What's next", "I want to keep working on Updo Clips after the class ends.")],
+    next=("the-hangout.html", "The Hangout"),
+    foot="TAC-348 · Making Smart Devices",
+)
+
+for p in (BART, FEE, BRANCH, HIND, BITE, UPDO, HANG, ERUCA, TABLE):
     page(p)

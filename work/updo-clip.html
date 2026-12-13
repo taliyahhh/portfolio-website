@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updo Clip · Taliyah Harvey</title>
+<meta name="description" content="Process and reflection: a hair clip with a screen that plays Heads Up, run by a Photon 2 bag charm, Blynk and Losant.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="process.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="mark" href="/" aria-label="Taliyah Harvey, home"><b>tj</b> <span>Taliyah Harvey</span></a>
+    <nav aria-label="Site">
+      <a href="/#work">Work</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a href="https://drive.google.com/file/d/1bd_ZmiNHnVtcSxHFkS7MbYG4A5ucGU3_/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main class="col">
+  <section class="head">
+    <a class="back" href="/#classwork">&larr; All class projects</a>
+    <p class="kick">Fall 2026 · TAC-348, Making Smart Devices</p>
+    <h1>Updo Clip</h1>
+    <p class="plabel">Problem statement</p>
+    <p class="sub">A <span class="blank">person into fashion and tech</span> who feels <span class="blank">bored</span> about <span class="blank">wearing the same accessories</span> needs to <span class="blank">express themselves in a new way</span>, but <span class="blank">hair clips just sit there</span>.</p>
+    <ul class="meta"><li><span>Role</span><b>Solo project</b></li><li><span>Class</span><b>TAC-348, Making Smart Devices</b></li><li><span>Built With</span><b>ESP32-S3 display, Particle Photon 2, Blynk, Losant</b></li></ul>
+    
+    <div class="nums"><div><b>60 sec</b><span>rounds, timed by the bag charm</span></div><div><b>7</b><span>word decks to pick from</span></div><div><b>1</b><span>clip built (the plan was 2)</span></div></div>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/aE44A0iOqL0" title="Sizzle reel." loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <p class="video-cap">Sizzle reel.</p>
+  </section>
+
+  <section class="sect" aria-labelledby="how-h">
+    <h2 id="how-h">How It Went</h2>
+    <ol class="log">
+      <li>
+        <div class="when">Nov 2026<span class="tag d">Design</span></div>
+        <h3>Hair Clips with Screens</h3>
+        <p>My first idea was headphones that show the album cover of whatever's playing. I switched to a set of 2 hair clips with decently large screens, for people into fashion and tech who want a new way to express themselves.</p>
+      </li>
+      <li>
+        <div class="when">Design Review<span class="tag d">Design</span></div>
+        <h3>Make It a Game</h3>
+        <p>After my TA design review, I narrowed it down to one thing: Heads Up. The clip shows a word, your friends act it out, and you tilt your head to answer. Tilt one way for correct, the other way to pass. Idle mode and fashion add-ons would come later if I had time.</p>
+      </li>
+      <li>
+        <div class="when">Breadboard<span class="tag t">Tech</span></div>
+        <h3>The Bag Charm</h3>
+        <p>A Particle Photon 2 runs the game. It has a start button, an RGB LED that flashes green for correct and red for pass, and a buzzer for the 3-beep countdown, the beeps and the end tune. It picks the words and keeps the 60 second timer and the score.</p><div class="shots"><figure class="shot"><img src="img/updo/breadboard.jpg" alt="Photon 2 on a breadboard with a button, LED and buzzer" loading="lazy"><figcaption>Bag charm on the breadboard</figcaption></figure><figure class="shot"><img src="img/updo/wiring.jpg" alt="Fritzing wiring diagram" loading="lazy"><figcaption>Wiring</figcaption></figure></div>
+      </li>
+      <li>
+        <div class="when">The Clip<span class="tag t">Tech</span></div>
+        <h3>Tilt to Answer</h3>
+        <p>The clip is an ESP32-S3 board with a 1.69" screen and a built-in IMU, on a 3.7V 400mAh LiPo. It shows the word and reads the tilt. A tilt threshold of 0.25 was too sensitive, so I landed on 0.4, with 2 seconds between answers.</p><div class="shots"><figure class="shot"><img src="img/updo/clip-test.jpg" alt="Holding the clip board next to the breadboard" loading="lazy"><figcaption>First words on the screen</figcaption></figure><figure class="shot"><img src="img/updo/battery.jpg" alt="Back of the clip board with the battery" loading="lazy"><figcaption>Running on battery</figcaption></figure></div>
+      </li>
+      <li>
+        <div class="when">Cloud<span class="tag t">Tech</span></div>
+        <h3>Getting Them Talking</h3>
+        <p>The two boards don't talk directly. Losant sits in the middle: the Photon sends each word and the clip sends back correct or pass. Both run off my phone's hotspot. Most of my time went here. Fixes that finally worked: no apostrophe in the hotspot name, Maximize Compatibility on, and keeping the clip's WiFi awake so Losant stopped timing it out.</p><figure class="shot"><img src="img/updo/workflow.jpg" alt="Losant workflow that sends clip answers back to the bag charm" loading="lazy"><figcaption>Losant workflow that sends the clip's answers to the bag charm</figcaption></figure>
+      </li>
+      <li>
+        <div class="when">Remote Control<span class="tag t">Tech</span></div>
+        <h3>Blynk and the Dashboard</h3>
+        <p>A Blynk app starts a round and picks the deck: food, slang, brands, memes, emotions, Christmas or celebrities. The Losant dashboard graphs score and passes and shows the current score.</p><div class="shots"><figure class="shot"><img src="img/updo/blynk.jpg" alt="Blynk app with a Start Round button and deck menu" loading="lazy"><figcaption>Blynk</figcaption></figure><figure class="shot"><img src="img/updo/dashboard.jpg" alt="Losant dashboard with a score graph and current score" loading="lazy"><figcaption>Losant dashboard</figcaption></figure></div>
+      </li>
+      <li>
+        <div class="when">Making It Wearable<span class="tag d">Design</span></div>
+        <h3>The Bow</h3>
+        <p>I wrapped the clip in a pink and green fabric bow and put the bag charm in a pink pouch with beads and keycaps on the chain.</p><div class="shots"><figure class="shot"><img src="img/updo/first-bow.jpg" alt="First fabric bow around the clip" loading="lazy"><figcaption>First bow</figcaption></figure><figure class="shot"><img src="img/updo/fabric.jpg" alt="Cutting pink and green fabric" loading="lazy"><figcaption>Cutting fabric</figcaption></figure></div>
+      </li>
+      <li>
+        <div class="when">Final<span class="tag b">Product</span></div>
+        <h3>Updo Clip</h3>
+        <p>One clip, one bag charm, and a full round of Heads Up on your head.</p><div class="shots"><figure class="shot"><img src="img/updo/wearing.jpg" alt="Wearing the clip and holding the bag charm" loading="lazy"><figcaption>Wearing it</figcaption></figure><figure class="shot"><img src="img/updo/playing.jpg" alt="Playing Heads Up with the clip" loading="lazy"><figcaption>Playing</figcaption></figure></div>
+      </li>
+    </ol>
+  </section>
+  <section class="sect evo" aria-labelledby="evo-h">
+    <h2 id="evo-h">How It Changed</h2>
+    <ol class="evo-row"><li><figure><img src="img/updo/breadboard.jpg" alt="Breadboard" loading="lazy"><figcaption><b>Breadboard</b><span>Game logic on the Photon 2</span></figcaption></figure></li><li><figure><img src="img/updo/first-bow.jpg" alt="First Bow" loading="lazy"><figcaption><b>First Bow</b><span>Clip running, first fabric</span></figcaption></figure></li><li><figure><img src="img/updo/final-bow.jpg" alt="Final" loading="lazy"><figcaption><b>Final</b><span>Ready to start a round</span></figcaption></figure></li></ol>
+  </section>
+
+  <section class="reflect" aria-labelledby="look-h">
+    <h2 id="look-h">Looking Back</h2>
+    <dl><div><dt>What worked</dt><dd>Splitting the jobs. Once the Photon ran the whole game and the clip only showed words and read the tilt, everything got simpler to debug.</dd></div><div><dt>What I'd do differently</dt><dd>The goal was 2 clips, and I only got 1 done. I'd lock down the cloud connection earlier, since that's where most of my time went.</dd></div><div><dt>What's next</dt><dd>I want to keep working on Updo Clips after the class ends.</dd></div></dl>
+  </section>
+
+  <a class="nextp" href="the-hangout.html"><span><small>Next class project</small><b>The Hangout</b></span><span class="go" aria-hidden="true">&rarr;</span></a>
+</main>
+
+<footer><div class="bar"><span>Taliyah Harvey</span><span>TAC-348 · Making Smart Devices</span></div></footer>
+</body>
+</html>
