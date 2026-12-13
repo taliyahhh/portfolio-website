@@ -552,7 +552,6 @@ UPDO = dict(
     hero=UPDO_HERO,
     back="/#classwork", backlabel="All class projects", nextlabel="Next class project",
     video=("aE44A0iOqL0", "Sizzle reel."),
-    nums=[("60 sec", "rounds, timed by the bag charm"), ("7", "word decks to pick from"), ("1", "clip built (the plan was 2)")],
     log=[
         dict(when="Nov 2026", tag="Design", title="Hair Clips With Screens",
              text=["My first idea was headphones that show the album cover of whatever's playing. I switched to a set of 2 hair clips with decently large screens, for people into fashion and tech who want a new way to express themselves."]),
