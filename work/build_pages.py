@@ -127,7 +127,7 @@ def page(p):
     <p class="sub">{fill(p["sub"])}</p>
     <ul class="meta">{meta}</ul>
     {f'<div class="links">{links}</div>' if links else ''}
-    {nums}
+{p.get("hero", "")}    {nums}
 {video}  </section>
 {book}
   <section class="sect" aria-labelledby="how-h">
@@ -509,12 +509,47 @@ TABLE = dict(
     foot="ACAD-445 · Designing Products for Licensing",
 )
 
+UPDO_HERO = """    <figure class="updo-hero" aria-label="Animation of the Updo Clip playing a round of Heads Up">
+      <style>
+        .updo-hero{position:relative;margin:32px 0 0;border-radius:20px;overflow:hidden;padding:28px 22px 64px;
+          background:radial-gradient(120% 90% at 35% 40%,#fff 0%,#fde3ee 48%,#dcefe2 100%);
+          display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:center}
+        .updo-hero .uh-stage{perspective:900px}
+        .updo-hero .uh-bow{position:relative;transform-origin:50% 25%;will-change:transform}
+        .updo-hero .uh-bow img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 24px rgba(90,40,60,.22))}
+        .updo-hero canvas.uh-mini{position:absolute;left:36.69%;top:16.11%;width:18%;height:25.41%;image-rendering:pixelated}
+        .updo-hero .uh-screen{background:#111;border-radius:26px;padding:12px;box-shadow:0 18px 30px rgba(0,0,0,.18),inset 0 0 0 2px #2a2a2a}
+        .updo-hero canvas.uh-big{display:block;width:100%;height:auto;aspect-ratio:240/280;border-radius:16px;image-rendering:pixelated;background:#000}
+        .updo-hero .uh-lab{display:block;margin:10px 0 0;text-align:center;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a6a70}
+        .updo-hero .uh-chip{position:absolute;left:16px;bottom:14px;display:flex;align-items:center;gap:10px;
+          background:rgba(255,255,255,.88);border-radius:999px;padding:8px 14px 8px 10px;
+          font:600 13px/1.2 Inter,system-ui,sans-serif;color:#222;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+        .updo-hero .uh-dot{width:12px;height:12px;border-radius:50%;background:#ddd;box-shadow:0 0 0 3px #f2f2f2;transition:background .15s,box-shadow .15s}
+        .updo-hero .uh-dot.c{background:#00c85a;box-shadow:0 0 0 3px #c8f2da,0 0 14px #00c85a}
+        .updo-hero .uh-dot.p{background:#ff3b3b;box-shadow:0 0 0 3px #ffd2d2,0 0 14px #ff3b3b}
+        .updo-hero .uh-score{color:#666;font-weight:500}
+        .updo-hero .uh-res{position:absolute;right:16px;bottom:14px;font:800 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;
+          padding:9px 14px;border-radius:999px;color:#fff;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+        .updo-hero .uh-res.on{opacity:1;transform:none}.updo-hero .uh-res.c{background:#00c85a}.updo-hero .uh-res.p{background:#ff3b3b}
+        @media(max-width:520px){.updo-hero{padding:20px 14px 60px;gap:12px}.updo-hero .uh-screen{border-radius:18px;padding:8px}.updo-hero canvas.uh-big{border-radius:10px}
+          .updo-hero .uh-chip{font-size:12px;left:10px;bottom:10px}.updo-hero .uh-res{right:10px;bottom:10px}}
+      </style>
+      <div class="uh-stage"><div class="uh-bow"><img src="img/updo/bow-cut.webp" alt="The Updo Clip, a pink and green fabric bow with a screen in the middle"><canvas class="uh-mini" width="240" height="280" aria-hidden="true"></canvas></div></div>
+      <div><div class="uh-screen"><canvas class="uh-big" width="240" height="280" aria-hidden="true"></canvas></div><span class="uh-lab">On the Clip</span></div>
+      <div class="uh-chip"><span class="uh-dot"></span><span><b>Bag Charm</b> <span class="uh-score">0 correct · 0 passed</span></span></div>
+      <span class="uh-res" aria-hidden="true"></span>
+    </figure>
+    <p class="video-cap">One round, replayed. The screens are copied from the clip's code. Tilt one way for correct, the other to pass, and the bag charm flashes green or red.</p>
+    <script src="updo-hero.js" defer></script>
+"""
+
 UPDO = dict(
     slug="updo-clip", name="Updo Clip", when="Fall 2026 · TAC-348, Making Smart Devices",
     desc="a hair clip with a screen that plays Heads Up, run by a Photon 2 bag charm, Blynk and Losant.",
     sub="A person into fashion and tech who feels bored about wearing the same accessories needs to express themselves in a new way, but hair clips just sit there.",
     meta=[("Role", "Solo project"), ("Class", "TAC-348, Making Smart Devices"), ("Built With", "ESP32-S3 display, Particle Photon 2, Blynk, Losant")],
     links=[],
+    hero=UPDO_HERO,
     back="/#classwork", backlabel="All class projects", nextlabel="Next class project",
     video=("aE44A0iOqL0", "Sizzle reel."),
     nums=[("60 sec", "rounds, timed by the bag charm"), ("7", "word decks to pick from"), ("1", "clip built (the plan was 2)")],
